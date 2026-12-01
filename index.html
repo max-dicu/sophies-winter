@@ -65,6 +65,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#8ec5ff;font-family:'F
 #tMenu{position:absolute;left:50%;top:52px;transform:translateX(-50%);pointer-events:auto;font-family:inherit;font-weight:700;border:2px solid #fff;border-radius:12px;background:rgba(26,106,216,.6);color:#fff;padding:4px 14px}
 #hudBtns{position:absolute;left:14px;bottom:20px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
 #hudBtns button{font-family:inherit;font-weight:700;font-size:16px;border:3px solid #fff;border-radius:14px;background:rgba(26,106,216,.6);color:#fff;padding:8px 12px;cursor:pointer}
+@media (max-width:700px),(max-height:620px){#menu{gap:8px}#menu .sub{font-size:15px}#menu h1{font-size:clamp(36px,9vh,80px)}#sophieC{height:90px;width:auto}#menu .keys{display:none}}
+@media (max-height:420px){#sophieC{display:none}#menu .sub:not(#seasonL){display:none}}
 @media (max-width:700px){#coins{font-size:24px}#tools{font-size:13px;top:auto;bottom:190px}#area{top:auto;bottom:120px;font-size:16px}#hudBtns{bottom:auto;top:90px}#bagWrap{bottom:160px;width:60vw}#prompt{font-size:18px}}
 </style>
 </head>
