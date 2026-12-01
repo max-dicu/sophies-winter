@@ -347,6 +347,8 @@ function room(i,id,name,wall){const cx=300+i*40,cz=0;const R={id,name,cx,cz};ROO
 room(0,'sophie','Sophies Zimmer',0xf0d8e8);room(1,'werkstatt','Opas Werkstatt',0xd8c8a8);room(2,'waffen','Schneeball-Arsenal',0xc8d8f0);room(3,'schneider','Rucksack-Schneiderei',0xe8e0c0);room(4,'katzen','Mathildas Katzencafé',0xf8e0d0);
 // Deko pro Raum
 {const R=ROOMS;const fire=box(R[0].cx+5,1,R[0].cz-5.6,1.8,2,.6,lam({color:0x8a3a2a}),true);box(R[0].cx+5,.7,R[0].cz-5.25,1,.8,.1,basic({color:0xffa020}),false);box(R[0].cx-4,.45,R[0].cz+2,2,.5,3,lam({color:0xff8ac8}),true);box(R[0].cx-4,.75,R[0].cz+.8,2,.3,.6,lam({color:0xffffff}),false);
+// 🦭 Easteregg: ein kleines Plüsch-Walross, versteckt in Opas Werkstatt (nur Deko)
+const WAL=(()=>{const R=ROOMS.find(r=>r.id==='werkstatt');const g=new THREE.Group();const fur=lam({color:0x9a7454}),lt=lam({color:0xc8a888}),wh=lam({color:0xfff8ec}),bk=lam({color:0x111111}),pk=lam({color:0xff8ab0});const sp=(r,m,x,y,z,sx,sy,sz)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),m);o.position.set(x,y,z);o.scale.set(sx||1,sy||1,sz||1);g.add(o);return o;};sp(.32,fur,0,.28,0,1,.85,1.3);sp(.22,fur,0,.52,.28);sp(.13,lt,0,.46,.46,1.3,.8,.9);for(const s of[-1,1]){sp(.03,bk,s*.09,.58,.46);sp(.035,pk,s*.16,.5,.42,1,.6,.5);const t=new THREE.Mesh(new THREE.ConeGeometry(.022,.17,6),wh);t.rotation.x=Math.PI;t.position.set(s*.05,.33,.52);g.add(t);sp(.13,fur,s*.3,.1,.15,1.4,.3,.7);}g.position.set(R.cx-6.3,0,R.cz-5.3);g.rotation.y=.7;scene.add(g);return{x:g.position.x,z:g.position.z,g};})();
  R[0].kakao={x:R[0].cx+4,z:R[0].cz-2.6};box(R[0].cx+4,.9,R[0].cz-3.4,.8,1.8,.7,lam({color:0x5a3a2a}),true);box(R[0].cx+4,1.3,R[0].cz-3.04,.4,.3,.02,basic({color:0xffb060}),false);
  for(let k=0;k<5;k++){const sh=new THREE.Group();sh.position.set(R[1].cx-5+k*2.5,1.6,R[1].cz-5.7);scene.add(sh);box(0,0,0,.08,1.4,.08,lam({color:0x8a5a32}),false,sh);box(0,-.75,0,.45,.35,.05,lam({color:SHOVELS[k+1].col}),false,sh);}
  for(let k=0;k<6;k++){const b=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),lam({color:k%2?0xffffff:0xbfe6ff}));b.position.set(R[2].cx-3+k*1.2,1.35,R[2].cz-3.6);scene.add(b);}
@@ -471,6 +473,7 @@ if(isTouch){const jz=$('joy'),kn=$('knob');let jid=null,lid=null,lx=0,ly=0;
 // ================= INTERAKTION =================
 let interCur=null;
 function cands(){const L=[];const d=(x,z)=>Math.hypot(P.x-x,P.z-z);
+  if(P.inside&&P.inside.id==='werkstatt'&&d(WAL.x,WAL.z)<1.8)L.push({t:'🦭 Plüsch-Walross knuddeln',f:()=>{msg('🦭 Du hast das geheime Plüsch-Walross gefunden! Es ist ganz weich. (Nur zum Knuddeln)',3,'#ffd0e8');WAL.g.rotation.y+=.6;SND.buy();}});
   if(P.inside){const R=P.inside;if(d(R.exit.x,R.exit.z)<2.2)L.push({t:'🚪 Rausgehen',f:leaveRoom});if(d(R.counter.x,R.counter.z)<2.8)L.push({t:ROOM_ACT[R.id].t,f:ROOM_ACT[R.id].f});if(R.kakao&&d(R.kakao.x,R.kakao.z)<2)L.push({t:'☕ Kakao trinken (+30% Tempo, 60 s)',f:()=>{cocoa=60;SND.buy();msg('☕ Mmmh! Sophie ist 60 Sekunden lang schneller.',2);}});return L[0]||null;}
   for(const D of DOORS)if(d(D.x,D.z)<2.3)L.push({t:'🚪 '+ROOMS.find(r=>r.id===D.room).name+' betreten',f:()=>enterRoom(D.room,D)});
   if(MATH.on&&SV.treats>0&&(MATH.state==='beg'||MATH.state==='come')&&d(MATH.x,MATH.z)<2.6)L.push({t:`🐟 Mathilda ein Leckerli geben (${SV.treats})`,f:()=>{SV.treats--;petCat();MATH.luck=120;msg('🐟💗 Mathilda liebt dich! +10% Münzen für 2 Minuten.',2.4,'#ffd0e8');save();}});
@@ -568,7 +571,7 @@ if(/debug/.test(location.search))window.SW={DOORS,ROOMS,enterRoom,leaveRoom,cand
 <script src="advent-core.js?v=1"></script>
 <script src="advent.js?v=1"></script>
 <script src="lang-core.js?v=1"></script>
-<script src="lang.js?v=1"></script>
+<script src="lang.js?v=2"></script>
 <script src="bday.js?v=1"></script>
 </body>
 </html>

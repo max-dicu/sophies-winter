@@ -2,7 +2,9 @@
 // Sophies Winter: Sprachen + Sprachwahl als gemütliches Frost-Fenster mit Wollmützen-Anhängern
 (function () {
   if (!window.LangKit) return;
-  const data = `Sophies Winter|Sophie's Winter|Iarna Sophiei|Зимата на Софи|Sophie'nin Kışı|Зима Софи
+  const data = `🦭 Plüsch-Walross knuddeln|🦭 Cuddle the plush walrus|🦭 Îmbrățișează morsa de pluș|🦭 Гушни плюшения морж|🦭 Peluş morsa sarıl|🦭 Обнять плюшевого моржа
+🦭 Du hast das geheime Plüsch-Walross gefunden! Es ist ganz weich. (Nur zum Knuddeln)|🦭 You found the secret plush walrus! It is super soft. (Just for cuddling)|🦭 Ai găsit morsa secretă de pluș! E foarte moale. (Doar de îmbrățișat)|🦭 Намери тайния плюшен морж! Много е мек. (Само за гушкане)|🦭 Gizli peluş morsu buldun! Çok yumuşak. (Sadece sarılmak için)|🦭 Ты нашёл секретного плюшевого моржа! Он очень мягкий. (Только обнимать)
+Sophies Winter|Sophie's Winter|Iarna Sophiei|Зимата на Софи|Sophie'nin Kışı|Зима Софи
 SOPHIES|SOPHIE'S|IARNA|ЗИМАТА НА|SOPHIE'NİN|ЗИМА
 WINTER|WINTER|SOPHIEI|СОФИ|KIŞI|СОФИ
 ▶ Spielen|▶ Play|▶ Joacă|▶ Играй|▶ Oyna|▶ Играть
